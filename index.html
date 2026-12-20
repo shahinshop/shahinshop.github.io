@@ -2106,11 +2106,12 @@
     var picks = document.getElementById(q.value.trim() ? "count" : "picks");
     if (!picks) return;
     var r = picks.getBoundingClientRect();
-    if (r.top > window.innerHeight * 0.55 || r.top < 0){
+    if (r.top > 120 || r.top < 0){
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       picks.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
     }
   }
+  var renderTimer = null;
   q.addEventListener("input", function(){
     if (q.value.trim() && cat !== "all"){
       cat = "all";
@@ -2118,9 +2119,12 @@
         x.classList.toggle("on", x.getAttribute("data-cat") === "all");
       });
     }
-    render();
+    /* Wait for a short pause in typing before rebuilding the product
+       grid, so searching stays fast on phones. */
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(render, 250);
     clearTimeout(scrollTimer);
-    if (q.value.trim().length >= 2) scrollTimer = setTimeout(scrollToResults, 700);
+    if (q.value.trim().length >= 2) scrollTimer = setTimeout(scrollToResults, 450);
   });
   q.addEventListener("keydown", function(e){
     if (e.key === "Enter"){ e.preventDefault(); render(); q.blur(); scrollToResults(); }
