@@ -178,6 +178,8 @@
   .temu-code .code{background:#fff;color:#c2410c;border:3px dashed #ffb37a;border-radius:16px;padding:14px 22px;font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:.06em;display:flex;align-items:center}
   .temu-code button{background:#14202e;color:#fff;border:0;border-radius:16px;padding:14px 22px;font-weight:800;font-size:17px;min-height:56px}
   .temu-code a{background:#fff;color:#c2410c;text-decoration:none;border-radius:16px;padding:14px 22px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;min-height:56px}
+  .temu-code a.temu-download{background:#14202e;color:#fff;font-size:19px;padding:16px 28px;min-height:64px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .temu-download-note{margin:12px 0 0!important;font-weight:700}
   .temu-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
   .temu-steps div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:15px;font-size:15px;line-height:1.55}
   .temu-steps b{display:block;font-size:16px;margin-bottom:3px}
@@ -283,8 +285,10 @@
     <div class="temu-code">
       <span class="code" id="temu-code">rfa152515</span>
       <button type="button" id="copy-code" data-i18n="copyCode">Copy code</button>
+      <a class="temu-download" id="temu-download" href="https://play.google.com/store/apps/details?id=com.einnovation.temu" target="_blank" rel="noopener"><span data-i18n="downloadTemu">Download Temu App</span>&nbsp;↓</a>
       <a href="https://www.temu.com/qa" target="_blank" rel="noopener sponsored"><span data-i18n="openTemu">Open Temu Qatar</span> →</a>
     </div>
+    <p class="temu-download-note" data-i18n="downloadNote">First download the Temu app, then enter code rfa152515 within 1 hour of downloading.</p>
     <div class="temu-steps">
       <div><b data-i18n="ts1t">1. Download Temu app</b><span data-i18n="ts1p">Install the Temu app and open it for the first time.</span></div>
       <div><b data-i18n="ts2t">2. Enter code rfa152515</b><span data-i18n="ts2p">Enter the code in the app within 1 hour of downloading, so your new-user offer counts.</span></div>
@@ -1867,7 +1871,7 @@
       foot2:"Amazon, the Amazon logo, Echo, Fire TV and Kindle are trademarks of Amazon.com, Inc. or its affiliates. Temu, Daraz and AliExpress are trademarks of their owners. This site is not owned or endorsed by Amazon, Temu, Daraz or AliExpress.",
       browseAll:"Browse ALL products on Amazon", browseTemu:"Browse ALL products on Temu Qatar", browseDaraz:"Browse ALL products on Daraz Bangladesh", browseAli:"Browse ALL products on AliExpress", shopTemu:"Shop Temu Qatar — code rfa152515", shopDaraz:"Shop Daraz Bangladesh", shopAli:"Shop AliExpress", seePicks:"See my hand-picked products below", toTop:"Top", buy:"Buy on Amazon", buyTemu:"Buy on Temu Qatar", buyDaraz:"Buy on Daraz", buyAli:"Buy on AliExpress", priceNote:"✓ Check today's price on Amazon", priceNoteTemu:"✓ Check today's price on Temu — code rfa152515", priceNoteDaraz:"✓ Check today's price on Daraz (৳)", priceNoteAli:"✓ Check today's price on AliExpress", showing:"products",
       temuT:"Temu Qatar — now on Shahin Shop!", temuP:"Temu is the most popular shopping app in Qatar, with very low prices and delivery to Qatar. Now there are 60 popular Temu products here — ladies items, kitchen, home, electric, tech, Islamic essentials and creator gear. New Temu users: download the Temu app and enter my affiliate code within 1 hour — qualified new users can get a QAR400 coupon bundle. Then shop the popular Temu products below.",
-      copyCode:"Copy code", copied:"Copied!", openTemu:"Open Temu Qatar",
+      copyCode:"Copy code", copied:"Copied!", openTemu:"Open Temu Qatar", downloadTemu:"Download Temu App", downloadNote:"First download the Temu app, then enter code rfa152515 within 1 hour of downloading.",
       ts1t:"1. Download Temu app", ts1p:"Install the Temu app and open it for the first time.",
       ts2t:"2. Enter code rfa152515", ts2p:"Enter the code in the app within 1 hour of downloading, so your new-user offer counts.",
       ts3t:"3. Shop & save", ts3p:"Pick a popular product below, search its name on Temu Qatar, and order with delivery to Qatar.",
@@ -1912,7 +1916,7 @@
       foot2:"Amazon, Amazon লোগো, Echo, Fire TV ও Kindle হলো Amazon.com, Inc. বা তার সহযোগীদের ট্রেডমার্ক। Temu, Daraz ও AliExpress তাদের মালিকদের ট্রেডমার্ক। এই সাইট Amazon, Temu, Daraz বা AliExpress-এর মালিকানাধীন নয় এবং তাদের দ্বারা অনুমোদিতও নয়।",
       browseAll:"Amazon-এর সব প্রোডাক্ট দেখো", browseTemu:"Temu কাতারের সব প্রোডাক্ট দেখো", browseDaraz:"Daraz বাংলাদেশের সব প্রোডাক্ট দেখো", browseAli:"AliExpress-এর সব প্রোডাক্ট দেখো", shopTemu:"Temu কাতারে কেনাকাটা — কোড rfa152515", shopDaraz:"Daraz বাংলাদেশে কেনাকাটা", shopAli:"AliExpress-এ কেনাকাটা", seePicks:"নিচে আমার বেছে নেওয়া প্রোডাক্ট দেখো", toTop:"ওপরে", buy:"Amazon-এ কিনুন", buyTemu:"Temu কাতারে কিনুন", buyDaraz:"Daraz-এ কিনুন", buyAli:"AliExpress-এ কিনুন", priceNote:"✓ আজকের দাম Amazon-এ দেখো", priceNoteTemu:"✓ আজকের দাম Temu-তে দেখো — কোড rfa152515", priceNoteDaraz:"✓ আজকের দাম Daraz-এ দেখো (৳)", priceNoteAli:"✓ আজকের দাম AliExpress-এ দেখো", showing:"টি প্রোডাক্ট",
       temuT:"Temu কাতার — এখন Shahin Shop-এ!", temuP:"কাতারে Temu সবচেয়ে জনপ্রিয় শপিং অ্যাপ — দাম খুব কম, কাতারে ডেলিভারিও হয়। এখন এখানে Temu-র জনপ্রিয় ৬০টি প্রোডাক্ট আছে — লেডিস আইটেম, রান্নাঘর, ঘরের জিনিস, ইলেকট্রিক, টেক, ইসলামিক প্রয়োজনীয় আর ক্রিয়েটর গিয়ার। নতুন Temu ব্যবহারকারী হলে অ্যাপ ডাউনলোড করে ১ ঘণ্টার মধ্যে আমার অ্যাফিলিয়েট কোডটা বসাও — যোগ্য নতুনরা QAR400 কুপন বান্ডল পেতে পারে। তারপর নিচের জনপ্রিয় Temu প্রোডাক্টগুলো থেকে কেনাকাটা করো।",
-      copyCode:"কোড কপি করো", copied:"কপি হয়েছে!", openTemu:"Temu কাতার খোলো",
+      copyCode:"কোড কপি করো", copied:"কপি হয়েছে!", openTemu:"Temu কাতার খোলো", downloadTemu:"Temu অ্যাপ ডাউনলোড করো", downloadNote:"আগে Temu অ্যাপ ডাউনলোড করো, তারপর ডাউনলোডের ১ ঘণ্টার মধ্যে কোড rfa152515 বসাও।",
       ts1t:"১. Temu অ্যাপ ডাউনলোড করো", ts1p:"Temu অ্যাপ ইনস্টল করে প্রথমবার খোলো।",
       ts2t:"২. কোড rfa152515 বসাও", ts2p:"ডাউনলোডের ১ ঘণ্টার মধ্যে অ্যাপে কোডটা বসাও, যাতে নতুনদের অফারটা গণনা হয়।",
       ts3t:"৩. কেনাকাটা করে সাশ্রয় করো", ts3p:"নিচে জনপ্রিয় প্রোডাক্ট বেছে Temu কাতারে নামটা খুঁজে অর্ডার করো — কাতারে ডেলিভারি হবে।",
@@ -2247,6 +2251,8 @@
       render();
     });
   });
+  var temuDl = document.getElementById("temu-download");
+  if (temuDl && /iPhone|iPad|iPod/i.test(navigator.userAgent)) temuDl.href = "https://apps.apple.com/app/temu-shop-like-a-billionaire/id1641486558";
   var copyBtn = document.getElementById("copy-code");
   if (copyBtn) copyBtn.addEventListener("click", function(){
     var code = "rfa152515";
