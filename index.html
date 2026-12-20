@@ -99,7 +99,7 @@
   .filters{display:flex;gap:8px;flex-wrap:wrap;padding:22px 0 6px}
   .filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
     padding:9px 16px;font-weight:600;font-size:15px;min-height:42px}
-  .filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .filters button.on{background:var(--orange);color:#231600;border-color:var(--orange);font-weight:800;box-shadow:0 6px 16px rgba(245,158,11,.35)}
   .count{color:var(--muted);font-size:14px;padding:6px 2px 0}
 
   /* products */
@@ -144,7 +144,8 @@
     text-align:center;padding:13px 10px;border-radius:12px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
   .card:active .buy{background:var(--orange-d);color:#fff}
   .empty{display:none;text-align:center;color:var(--muted);padding:40px 16px;font-size:16px}
-  #picks,#count,#ext{scroll-margin-top:150px}
+  #picks,#count,#ext,#result-count{scroll-margin-top:150px}
+  .result-count{font-weight:800;font-size:17px;padding:14px 2px 0;margin:0}
   .ext{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0 4px}
   .ext.show{display:block}
   .ext h3{margin:0 0 6px;font-size:19px;line-height:1.35}
@@ -350,6 +351,7 @@
     <button type="button" data-cat="tech" data-i18n="cTech">Tech &amp; gadgets</button>
     <button type="button" data-cat="creator" data-i18n="cCreator">Creator gear</button>
   </nav>
+  <p class="result-count" id="result-count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 
   <section class="block">
@@ -2135,21 +2137,11 @@
     return tpl.replace("{q}", raw).replace("{n}", n);
   }
 
-  function render(){
-    var raw = q.value.trim(), tokens = tokensOf(raw), shown = 0, html = "";
-    ORDERED.forEach(function(p){
+  var cardCache = {}, cardLang = null;
+  function cardHtml(p){
       var t = p[lang];
-      if (cat === "new" && !p.new) return;
-      if (cat === "amazon" && p.shop) return;
-      if (cat === "best" && !isBest(p)) return;
-      if (cat === "temu" && p.shop !== "temu") return;
-      if (cat === "daraz" && p.shop !== "daraz") return;
-      if (cat === "aliexpress" && p.shop !== "aliexpress") return;
-      if (cat !== "all" && cat !== "new" && cat !== "amazon" && cat !== "best" && cat !== "temu" && cat !== "daraz" && cat !== "aliexpress" && p.cat !== cat) return;
-      if (tokens.length && !tokens.every(function(tok){ return tokenMatches(p, tok); })) return;
-      shown++;
       var isTemu = p.shop === "temu", isDaraz = p.shop === "daraz", isAli = p.shop === "aliexpress";
-      html += '<a class="card'+(isTemu ? ' temu' : isDaraz ? ' daraz' : isAli ? ' ali' : '')+'" data-id="'+p.id+'" href="'+p.url+'" target="_blank" rel="noopener sponsored">'
+      return '<a class="card'+(isTemu ? ' temu' : isDaraz ? ' daraz' : isAli ? ' ali' : '')+'" data-id="'+p.id+'" href="'+p.url+'" target="_blank" rel="noopener sponsored">'
         + '<span class="ph"><img src="'+p.img+'" alt="'+esc(t.name)+'" width="640" height="640" loading="lazy" decoding="async" fetchpriority="low"><span class="tag">'+esc(t.tag)+'</span>'
         + (isBest(p) ? '<span class="best-badge">'+esc(STR[lang].bestBadge)+'</span>' : '')
         + (isTemu ? '<span class="temu-badge">'+esc(STR[lang].temuBadge)+'</span>' : '')
@@ -2158,10 +2150,51 @@
         + (p.new ? '<span class="new-badge">'+esc(STR[lang].newBadge)+'</span>' : '') + '</span>'
         + '<span class="bd"><h3>'+esc(t.name)+'</h3><p class="alt-name">'+esc(p[lang === "bn" ? "en" : "bn"].name)+'</p><p class="desc">'+esc(t.desc)+'</p>'
         + '<span class="price-note">'+esc(isTemu ? STR[lang].priceNoteTemu : isDaraz ? STR[lang].priceNoteDaraz : isAli ? STR[lang].priceNoteAli : STR[lang].priceNote)+'</span>'
-        + '<span class="buy">'+cartSvg+esc(isTemu ? STR[lang].buyTemu : isDaraz ? STR[lang].buyDaraz : isAli ? STR[lang].buyAli : STR[lang].buy)+' →</span></span></a>';
+        + '<span class="buy">'+cartSvg+esc(isTemu ? STR[lang].buyTemu : isDaraz ? STR[lang].buyDaraz : isAli ? STR[lang].buyAli : STR[lang].buy)+' \u2192</span></span></a>';
+  }
+  function ensureCards(){
+    if (cardLang === lang) return;
+    cardLang = lang;
+    if (!cardCache[lang]){
+      var tmp = document.createElement("div");
+      tmp.innerHTML = ORDERED.map(cardHtml).join("");
+      cardCache[lang] = Array.prototype.slice.call(tmp.children);
+    }
+    grid.textContent = "";
+    var frag = document.createDocumentFragment();
+    cardCache[lang].forEach(function(el){ frag.appendChild(el); });
+    grid.appendChild(frag);
+    if (window.museShopping){
+      ORDERED.forEach(function(p, i){
+        if (p.shop === "temu" || p.shop === "daraz" || p.shop === "aliexpress") return;
+        window.museShopping.bindProduct(cardCache[lang][i], {
+          type:"browser", citation_id:p.id, url:p.url, name:p.en.name,
+          image_url:p.remote, retailer_name:"Amazon", brand:p.brand
+        });
+      });
+    }
+  }
+  function matchesFilter(p, tokens){
+      if (cat === "new" && !p.new) return false;
+      if (cat === "amazon" && p.shop) return false;
+      if (cat === "best" && !isBest(p)) return false;
+      if (cat === "temu" && p.shop !== "temu") return false;
+      if (cat === "daraz" && p.shop !== "daraz") return false;
+      if (cat === "aliexpress" && p.shop !== "aliexpress") return false;
+      if (cat !== "all" && cat !== "new" && cat !== "amazon" && cat !== "best" && cat !== "temu" && cat !== "daraz" && cat !== "aliexpress" && p.cat !== cat) return false;
+      if (tokens.length && !tokens.every(function(tok){ return tokenMatches(p, tok); })) return false;
+      return true;
+  }
+  function render(){
+    ensureCards();
+    var raw = q.value.trim(), tokens = tokensOf(raw), shown = 0;
+    ORDERED.forEach(function(p, i){
+      var show = matchesFilter(p, tokens);
+      cardCache[lang][i].style.display = show ? "" : "none";
+      if (show) shown++;
     });
-    grid.innerHTML = html;
     count.textContent = raw ? fill(STR[lang].found, raw, shown) : shown + " " + STR[lang].showing;
+    document.getElementById("result-count").textContent = count.textContent;
     if (raw){
       var enc = encodeURIComponent(extQuery(raw)), other = lang === "bn" ? "en" : "bn";
       var title = shown ? STR[lang].extMoreT : STR[lang].extNoneT;
@@ -2181,16 +2214,6 @@
       ext.innerHTML = "";
       ext.classList.remove("show");
     }
-    if (window.museShopping){
-      PRODUCTS.forEach(function(p){
-        if (p.shop === "temu" || p.shop === "daraz" || p.shop === "aliexpress") return;
-        var el = grid.querySelector('[data-id="'+p.id+'"]');
-        if (el) window.museShopping.bindProduct(el, {
-          type:"browser", citation_id:p.id, url:p.url, name:p.en.name,
-          image_url:p.remote, retailer_name:"Amazon", brand:p.brand
-        });
-      });
-    }
   }
 
   function setLang(l){
@@ -2206,16 +2229,28 @@
   }
   document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
   document.getElementById("lang-bn").addEventListener("click", function(){ setLang("bn"); });
+  function setActiveFilter(){
+    document.querySelectorAll("#filters button").forEach(function(x){
+      var on = x.getAttribute("data-cat") === cat;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function applyFilter(next){
+    cat = next;
+    if (q.value){ q.value = ""; var cb = document.getElementById("clear-btn"); if (cb) cb.classList.remove("show"); }
+    setActiveFilter();
+    render();
+    requestAnimationFrame(function(){ scrollToResults(); });
+  }
   document.getElementById("filters").addEventListener("click", function(e){
     var b = e.target.closest("button[data-cat]"); if (!b) return;
-    cat = b.getAttribute("data-cat");
-    this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
-    render();
+    applyFilter(b.getAttribute("data-cat"));
   });
   var scrollTimer = null;
   var renderTimer = null;
   function scrollToResults(){
-    var picks = document.getElementById(q.value.trim() ? "count" : "picks");
+    var picks = document.getElementById("result-count");
     if (!picks) return;
     var r = picks.getBoundingClientRect();
     if (r.top > 120 || r.top < 0){
@@ -2226,9 +2261,7 @@
   q.addEventListener("input", function(){
     if (q.value.trim() && cat !== "all"){
       cat = "all";
-      document.querySelectorAll("#filters button").forEach(function(x){
-        x.classList.toggle("on", x.getAttribute("data-cat") === "all");
-      });
+      setActiveFilter();
     }
     clearTimeout(renderTimer);
     renderTimer = setTimeout(render, 250);
@@ -2243,12 +2276,9 @@
     render(); q.blur(); scrollToResults();
   });
   document.querySelectorAll("[data-filter-link]").forEach(function(a){
-    a.addEventListener("click", function(){
-      cat = a.getAttribute("data-filter-link");
-      document.querySelectorAll("#filters button").forEach(function(x){
-        x.classList.toggle("on", x.getAttribute("data-cat") === cat);
-      });
-      render();
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      applyFilter(a.getAttribute("data-filter-link"));
     });
   });
   var temuDl = document.getElementById("temu-download");
@@ -2280,6 +2310,7 @@
     window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
   });
   syncTop();
+  setActiveFilter();
   render();
 
 })();
