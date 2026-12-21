@@ -238,6 +238,38 @@
   footer{background:#ffffff;color:var(--muted);border-top:1px solid var(--line);padding:28px 0 36px;font-size:13.5px;line-height:1.7}
   footer b{color:var(--orange)}
   footer .disc{color:#c2410c;font-weight:600}
+
+  /* Temu-style layout */
+  body{background:#fff;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .cat-row{display:flex;gap:6px;overflow-x:auto;padding:14px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:1120px;margin:0 auto}
+  .cat-row::-webkit-scrollbar{display:none}
+  .cat-row button{flex:0 0 auto;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;padding:2px 0;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25}
+  .cat-row .ic{width:56px;height:56px;border-radius:50%;background:#fff3e8;border:2px solid #ffe0c2;display:grid;place-items:center;font-size:26px}
+  .cat-row button.on{color:var(--orange-d)}
+  .cat-row button.on .ic{background:var(--orange);border-color:var(--orange)}
+  .hero{border-bottom:0;background:#fff}
+  .hero .wrap{margin:10px auto 4px;max-width:1088px;background:linear-gradient(120deg,#fff3e8,#ffe3c7 55%,#ffd9ae);border-radius:22px;padding:28px 22px 24px}
+  @media(max-width:640px){.hero .wrap{margin:10px 12px 4px;padding:22px 18px}}
+  .grid{gap:12px}
+  .card{border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .buy{border-radius:999px}
+  @media(max-width:560px){
+    .wrap{padding:0 10px}
+    .grid{grid-template-columns:1fr 1fr;gap:9px;padding-top:10px}
+    .card .desc{display:none}
+    .card .bd{padding:10px;gap:5px}
+    .card h3{font-size:14.5px}
+    .buy{padding:11px 6px;font-size:14.5px;min-height:44px}
+    .price-note{font-size:11.5px}
+    .to-top{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  }
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);
+    display:flex;box-shadow:0 -4px 18px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .bottom-nav a,.bottom-nav button{flex:1;border:0;background:transparent;text-decoration:none;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11.5px;font-weight:700;min-height:56px;justify-content:center}
+  .bottom-nav .bi{font-size:21px;line-height:1}
+  .bottom-nav a:active,.bottom-nav button:active{color:var(--orange-d)}
 </style>
 </head>
 <body>
@@ -264,6 +296,18 @@
   </div>
 </header>
 
+<nav class="cat-row" id="cat-row" aria-label="Categories">
+  <button type="button" data-cat="all" class="on"><span class="ic" aria-hidden="true">🛍️</span>All / সব</button>
+  <button type="button" data-cat="new" class=""><span class="ic" aria-hidden="true">✨</span>New / নতুন</button>
+  <button type="button" data-cat="best" class=""><span class="ic" aria-hidden="true">⭐</span>Best / সেরা</button>
+  <button type="button" data-cat="ladies" class=""><span class="ic" aria-hidden="true">👗</span>Ladies / মেয়েদের</button>
+  <button type="button" data-cat="kitchen" class=""><span class="ic" aria-hidden="true">🍳</span>Kitchen / রান্নাঘর</button>
+  <button type="button" data-cat="electric" class=""><span class="ic" aria-hidden="true">⚡</span>Electric / ইলেকট্রিক</button>
+  <button type="button" data-cat="home" class=""><span class="ic" aria-hidden="true">🏠</span>Home / ঘর</button>
+  <button type="button" data-cat="islamic" class=""><span class="ic" aria-hidden="true">🕌</span>Islamic / ইসলামিক</button>
+  <button type="button" data-cat="tech" class=""><span class="ic" aria-hidden="true">📱</span>Tech / টেক</button>
+  <button type="button" data-cat="creator" class=""><span class="ic" aria-hidden="true">🎥</span>Creator / ক্রিয়েটর</button>
+</nav>
 <div class="hero" id="top">
   <div class="wrap">
     <span class="kicker" data-i18n="kicker">Now on Shahin Shop: Temu Qatar + Amazon + Daraz Bangladesh + AliExpress</span>
@@ -422,6 +466,13 @@
 
 <button type="button" class="to-top" id="to-top" aria-label="Back to top / ওপরে ফিরো">↑ <span data-i18n="toTop">Top</span></button>
 
+<nav class="bottom-nav" aria-label="Menu">
+  <a href="#top"><span class="bi" aria-hidden="true">🏠</span>Home / হোম</a>
+  <a href="#picks"><span class="bi" aria-hidden="true">🧭</span>Products / প্রোডাক্ট</a>
+  <button type="button" id="bn-search"><span class="bi" aria-hidden="true">🔍</span>Search / সার্চ</button>
+  <a href="#temu"><span class="bi" aria-hidden="true">🧡</span>Temu</a>
+  <a href="#top"><span class="bi" aria-hidden="true">⬆️</span>Top / উপরে</a>
+</nav>
 <footer>
   <div class="wrap">
     <p class="disc" data-i18n="disc">As an Amazon Associate and Temu, Daraz & AliExpress affiliate I earn from qualifying purchases. Prices and availability are shown on Amazon / Temu / Daraz / AliExpress and may change.</p>
@@ -2434,6 +2485,24 @@
   syncTop();
   render();
 
+})();
+</script>
+
+<script>
+(function(){
+  var row=document.getElementById('cat-row');
+  if(row){row.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-cat]'); if(!b) return;
+    var target=document.querySelector('#filters button[data-cat="'+b.getAttribute('data-cat')+'"]');
+    if(target){target.click();}
+    row.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var picks=document.getElementById('picks'); if(picks) picks.scrollIntoView({behavior:'smooth'});
+  });}
+  var bs=document.getElementById('bn-search');
+  if(bs){bs.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+    var q=document.getElementById('q'); if(q) setTimeout(function(){q.focus();},350);
+  });}
 })();
 </script>
 </body>
