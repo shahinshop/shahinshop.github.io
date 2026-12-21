@@ -270,6 +270,16 @@
     display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11.5px;font-weight:700;min-height:56px;justify-content:center}
   .bottom-nav .bi{font-size:21px;line-height:1}
   .bottom-nav a:active,.bottom-nav button:active{color:var(--orange-d)}
+
+  /* Mobile: products get the full screen — nothing big sticks on top */
+  @media(max-width:760px){
+    header{position:static}
+    .shop-row{position:static;box-shadow:none;margin:14px 0 0;padding:0;background:transparent}
+    .frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+    .frow::-webkit-scrollbar{display:none}
+    .frow button{flex:0 0 auto;white-space:nowrap;padding:7px 12px;font-size:14px;min-height:38px}
+    #picks,#count,#ext{scroll-margin-top:8px}
+  }
 </style>
 </head>
 <body>
@@ -2427,7 +2437,7 @@
   var renderTimer = null;
   function scrollToResults(){
     var r = count.getBoundingClientRect();
-    if (r.top > 120 || r.top < 0){
+    if (r.top > 8 || r.top < 0){
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       count.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
     }
@@ -2496,7 +2506,7 @@
     var target=document.querySelector('#filters button[data-cat="'+b.getAttribute('data-cat')+'"]');
     if(target){target.click();}
     row.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
-    var picks=document.getElementById('picks'); if(picks) picks.scrollIntoView({behavior:'smooth'});
+    var cnt=document.getElementById('count'); if(cnt) cnt.scrollIntoView({behavior:'smooth',block:'start'});
   });}
   var bs=document.getElementById('bn-search');
   if(bs){bs.addEventListener('click',function(){
