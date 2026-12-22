@@ -148,6 +148,9 @@
   }
   .card .desc{margin:0;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
   .price-note{font-size:13px;color:var(--green);font-weight:700}
+  .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price-now{font-size:21px;font-weight:900;color:#e62e04}
+  .price-was{font-size:14px;color:var(--muted);text-decoration:line-through}
   .buy{margin-top:8px;background:linear-gradient(180deg,#ff8a2a,var(--orange));color:#fff;font-weight:700;
     text-align:center;padding:13px 10px;border-radius:12px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
   .card:active .buy{background:var(--orange-d);color:#fff}
@@ -2104,19 +2107,19 @@
       url:"https://s.click.aliexpress.com/e/_c42uGwpn", remote:"", brand:"AliExpress",
       en:{name:"LED Drawing Board for Kids — Draw, Glow, Erase", tag:"Home use", desc:"Kids draw glowing pictures, then wipe and start again — creative fun without paper waste or mess."},
       bn:{name:"বাচ্চাদের LED ড্রয়িং বোর্ড — আঁকো, জ্বলুক, মুছে ফেলো", tag:"ঘরের ব্যবহার", desc:"বাচ্চারা জ্বলজ্বলে ছবি আঁকে, মুছে আবার শুরু করে — কাগজ নষ্ট না করে সৃজনশীল মজা।"} },
-    { id:"amz-adidas-entrada-shorts", cat:"home", new:1, disc:84, img:"images/p-290.jpg",
+    { id:"amz-adidas-entrada-shorts", cat:"home", new:1, disc:84, price:"$2.85", was:"$18.00", img:"images/p-290.jpg",
       url:"https://www.amazon.com/dp/B0F3NS62WG?tag=hmshahinsho00-20", remote:"https://imgcache.dealmoon.com/thumbimg.dealmoon.com/us2607/dealmoon/9e7/790/829/400ab5d239c10407baaae82x956x1500x76.jpeg_600_0_3_3d80.jpeg", brand:"adidas",
       en:{name:"adidas Men's Entrada26 Shorts — Team Green/White", tag:"Home use", desc:"Light adidas training shorts for football, running and gym. Big discount on selected size — check your size on Amazon."},
       bn:{name:"adidas পুরুষদের Entrada26 শর্টস — সবুজ/সাদা", tag:"ঘরের ব্যবহার", desc:"ফুটবল, দৌড় আর জিমের জন্য হালকা adidas ট্রেনিং শর্টস। নির্দিষ্ট সাইজে বড় ছাড় — Amazon-এ নিজের সাইজ দেখে নাও।"} },
-    { id:"amz-sega-like-a-dragon", cat:"tech", new:1, disc:80, img:"images/p-291.jpg",
+    { id:"amz-sega-like-a-dragon", cat:"tech", new:1, disc:79, price:"$14.97", was:"$69.99", img:"images/p-291.jpg",
       url:"https://www.amazon.com/dp/B0CJHD3JZ8?tag=hmshahinsho00-20", remote:"https://m.media-amazon.com/images/I/51EtOS8sLEL._SL160_.jpg", brand:"SEGA",
       en:{name:"Like a Dragon: Infinite Wealth — PlayStation 5 Game", tag:"Tech & gadgets", desc:"The big SEGA role-playing game for PS5, set in Hawaii and Japan — a long, fun story adventure."},
       bn:{name:"Like a Dragon: Infinite Wealth — PlayStation 5 গেম", tag:"টেক ও গ্যাজেট", desc:"PS5-এর বড় SEGA গেম, হাওয়াই আর জাপানের গল্প — লম্বা, মজার অ্যাডভেঞ্চার।"} },
-    { id:"amz-blink-outdoor4-2cam", cat:"home", new:1, disc:77, img:"images/p-292.jpg",
+    { id:"amz-blink-outdoor4-2cam", cat:"home", new:1, disc:77, price:"$29.99", was:"$129.99", img:"images/p-292.jpg",
       url:"https://www.amazon.com/dp/B0DHLSWJXL?tag=hmshahinsho00-20", remote:"https://m.media-amazon.com/images/I/416YY8gwFRL.jpg", brand:"Blink",
       en:{name:"Blink Outdoor 4 Security Camera — 2 Camera System", tag:"Home use", desc:"Wireless outdoor cameras with two-year battery, HD night view and two-way talk — guard your home day and night."},
       bn:{name:"Blink Outdoor 4 সিকিউরিটি ক্যামেরা — ২ ক্যামেরা সেট", tag:"ঘরের ব্যবহার", desc:"তার ছাড়া আউটডোর ক্যামেরা, দুই বছরের ব্যাটারি, HD নাইট ভিউ আর দুই দিকের কথা — দিনরাত বাসা পাহারা।"} },
-    { id:"amz-blink-outdoor4-3cam", cat:"home", new:1, disc:76, img:"images/p-293.jpg",
+    { id:"amz-blink-outdoor4-3cam", cat:"home", new:1, disc:76, price:"$44.99", was:"$189.99", img:"images/p-293.jpg",
       url:"https://www.amazon.com/dp/B0DHLQT3CG?tag=hmshahinsho00-20", remote:"https://m.media-amazon.com/images/I/414-yxOaD8L.jpg", brand:"Blink",
       en:{name:"Blink Outdoor 4 Security Camera — 3 Camera System", tag:"Home use", desc:"Three wireless outdoor cameras with two-year battery and HD night view — cover every corner of your home."},
       bn:{name:"Blink Outdoor 4 সিকিউরিটি ক্যামেরা — ৩ ক্যামেরা সেট", tag:"ঘরের ব্যবহার", desc:"তিনটা তার ছাড়া আউটডোর ক্যামেরা, দুই বছরের ব্যাটারি আর HD নাইট ভিউ — বাসার প্রতিটি কোণা কভার।"} },
@@ -2462,6 +2465,7 @@
       + (p.disc ? '<span class="disc-badge">-'+p.disc+'%</span>' : '')
       + (p.new ? '<span class="new-badge">'+esc(STR[l].newBadge)+'</span>' : '') + '</span>'
       + '<span class="bd"><h3>'+esc(t.name)+'</h3><p class="alt-name">'+esc(p[l === "bn" ? "en" : "bn"].name)+'</p><p class="desc">'+esc(t.desc)+'</p>'
+      + (p.price ? '<span class="price-row"><span class="price-now">'+esc(p.price)+'</span>'+(p.was ? '<span class="price-was">'+esc(p.was)+'</span>' : '')+'</span>' : '')
       + '<span class="price-note">'+esc(isTemu ? STR[l].priceNoteTemu : isDaraz ? STR[l].priceNoteDaraz : isAli ? STR[l].priceNoteAli : STR[l].priceNote)+'</span>'
       + '<span class="buy">'+cartSvg+esc(isTemu ? STR[l].buyTemu : isDaraz ? STR[l].buyDaraz : isAli ? STR[l].buyAli : STR[l].buy)+' →</span></span></a>';
   }
