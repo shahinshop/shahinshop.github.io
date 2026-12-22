@@ -276,6 +276,30 @@
   .bottom-nav .bi{font-size:21px;line-height:1}
   .bottom-nav a:active,.bottom-nav button:active{color:var(--orange-d)}
 
+
+  /* Offer banners (own design, no copied logos/images) */
+  .offer-banners{max-width:1120px;margin:8px auto 2px;padding:0 16px}
+  .offer-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px}
+  .offer-track::-webkit-scrollbar{display:none}
+  .offer-slide{scroll-snap-align:start;flex:0 0 min(520px,88%);position:relative;overflow:hidden;text-decoration:none;color:#fff;border-radius:20px;padding:20px 20px 18px;min-height:132px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.14)}
+  .offer-slide::after{content:"";position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .offer-slide::before{content:"";position:absolute;right:44px;bottom:-58px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10)}
+  .offer-slide>*{position:relative;z-index:1}
+  .offer-shop{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.95}
+  .offer-big{font-size:clamp(26px,6vw,38px);font-weight:950;line-height:1.08;margin:4px 0 6px}
+  .offer-sub{font-size:15px;font-weight:650;line-height:1.45;max-width:88%}
+  .offer-cta{display:inline-flex;align-self:flex-start;margin-top:12px;background:#fff;color:#17222d;font-weight:900;font-size:14px;border-radius:999px;padding:8px 14px}
+  .offer-badge{position:absolute;z-index:2;top:14px;right:14px;background:#e62e04;color:#fff;font-weight:950;font-size:17px;border-radius:999px;padding:7px 13px;box-shadow:0 5px 14px rgba(0,0,0,.28);transform:rotate(3deg)}
+  .offer-daraz{background:linear-gradient(120deg,#4c1d95,#7e22ce 58%,#c026d3)}
+  .offer-temu{background:linear-gradient(120deg,#f53d2d,#fb7701 62%,#ff9f1a)}
+  .offer-amazon{background:linear-gradient(120deg,#17222d,#334155 58%,#b45309)}
+  .offer-ali{background:linear-gradient(120deg,#991b1b,#e62e04 58%,#ff6a00)}
+  .offer-dots{display:flex;justify-content:center;gap:7px;padding:2px 0 6px}
+  .offer-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#fed7aa;padding:0;cursor:pointer}
+  .offer-dots button.on{width:26px;background:var(--orange)}
+  @media(max-width:640px){.offer-banners{padding:0 12px}.offer-slide{flex-basis:92%;min-height:126px;padding:18px}.offer-sub{max-width:82%}}
+  @media(prefers-reduced-motion:reduce){.offer-track{scroll-behavior:auto}}
+
   /* Mobile: products get the full screen — nothing big sticks on top */
   @media(max-width:760px){
     header{position:static}
@@ -334,6 +358,40 @@
   <button type="button" data-cat="tech" class=""><span class="ic" aria-hidden="true">📱</span>Tech / টেক</button>
   <button type="button" data-cat="creator" class=""><span class="ic" aria-hidden="true">🎥</span>Creator / ক্রিয়েটর</button>
 </nav>
+
+<section class="offer-banners" aria-label="Shop offers / শপের অফার">
+  <div class="offer-track" id="offer-track">
+    <a class="offer-slide offer-daraz" href="#picks" data-filter-link="daraz">
+      <span class="offer-badge">-81%</span>
+      <span class="offer-shop">Daraz Bangladesh</span>
+      <span class="offer-big" data-i18n="obDarazT">Up to 81% OFF</span>
+      <span class="offer-sub" data-i18n="obDarazP">Big discounts on selected Daraz products — cash on delivery &amp; bKash.</span>
+      <span class="offer-cta"><span data-i18n="obCta">See offers</span> →</span>
+    </a>
+    <a class="offer-slide offer-temu" href="#picks" data-filter-link="temu">
+      <span class="offer-badge">QAR400</span>
+      <span class="offer-shop">Temu Qatar</span>
+      <span class="offer-big" data-i18n="obTemuT">QAR400 Coupon Bundle</span>
+      <span class="offer-sub" data-i18n="obTemuP">For qualified new users — enter code rfa152515 within 1 hour.</span>
+      <span class="offer-cta"><span data-i18n="obCta">See offers</span> →</span>
+    </a>
+    <a class="offer-slide offer-amazon" href="#picks" data-filter-link="amazon">
+      <span class="offer-badge">-84%</span>
+      <span class="offer-shop">Amazon</span>
+      <span class="offer-big" data-i18n="obAmzT">Up to 84% OFF</span>
+      <span class="offer-sub" data-i18n="obAmzP">Verified discounts on selected Amazon products — check your size &amp; price.</span>
+      <span class="offer-cta"><span data-i18n="obCta">See offers</span> →</span>
+    </a>
+    <a class="offer-slide offer-ali" href="#picks" data-filter-link="aliexpress">
+      <span class="offer-badge">-88%</span>
+      <span class="offer-shop">AliExpress</span>
+      <span class="offer-big" data-i18n="obAliT">Up to 88% OFF</span>
+      <span class="offer-sub" data-i18n="obAliP">New-shopper discounts on selected products — check today's price there.</span>
+      <span class="offer-cta"><span data-i18n="obCta">See offers</span> →</span>
+    </a>
+  </div>
+  <div class="offer-dots" id="offer-dots" aria-label="Offer banners"></div>
+</section>
 <div class="hero" id="top">
   <div class="wrap">
     <span class="kicker" data-i18n="kicker">Now on Shahin Shop: Temu Qatar + Amazon + Daraz Bangladesh + AliExpress</span>
@@ -2210,6 +2268,7 @@
       as2t:"2. Tap “Buy on AliExpress”", as2p:"It opens that product on AliExpress — check today's price and the seller rating there.",
       as3t:"3. Order on AliExpress", as3p:"Order and pay on AliExpress. Delivery charge and time to your country are shown before you confirm.",
       q7:"How do I buy from AliExpress?", a7:"Tap the red “AliExpress” button to see the AliExpress products, then tap “Buy on AliExpress” — it opens that product on AliExpress. Check today's price, the seller rating, and the delivery charge and time to your country, then order and pay on AliExpress.",
+      obDarazT:"Up to 81% OFF", obDarazP:"Big discounts on selected Daraz products — cash on delivery & bKash.", obTemuT:"QAR400 Coupon Bundle", obTemuP:"For qualified new users — enter code rfa152515 within 1 hour.", obAmzT:"Up to 84% OFF", obAmzP:"Verified discounts on selected Amazon products — check your size & price.", obAliT:"Up to 88% OFF", obAliP:"New-shopper discounts on selected products — check today's price there.", obCta:"See offers",
       moreT:"Looking for something else?", moreP:"Temu Qatar, Daraz Bangladesh, AliExpress and Amazon have millions more products — ladies items, electric appliances, kitchen and home goods, and everything else. Browse them all through Shahin Shop." },
     bn:{ disc:"Amazon Associate ও Temu, Daraz ও AliExpress অ্যাফিলিয়েট হিসেবে যোগ্য কেনাকাটা থেকে আমি কমিশন পাই। দাম ও স্টক Amazon / Temu / Daraz / AliExpress-এ দেখানো হয় এবং বদলাতে পারে।",
       tagline:"তোমার জন্য বেছে নেওয়া Temu কাতার, Amazon, Daraz ও AliExpress প্রোডাক্ট", search:"খুঁজো: ঘড়ি, জায়নামাজ, সাইকেল…",
@@ -2255,6 +2314,7 @@
       as2t:"২. “AliExpress-এ কিনুন” চাপ দাও", as2p:"AliExpress-এ ওই প্রোডাক্টটা খুলবে — সেখানে আজকের দাম আর বিক্রেতার রেটিং দেখে নাও।",
       as3t:"৩. AliExpress-এ অর্ডার করো", as3p:"AliExpress-এই অর্ডার ও পেমেন্ট করো। নিশ্চিত করার আগেই তোমার দেশে ডেলিভারি খরচ ও সময় দেখানো হয়।",
       q7:"AliExpress থেকে কীভাবে কিনব?", a7:"লাল “AliExpress” বাটনে চাপ দিয়ে AliExpress প্রোডাক্টগুলো দেখো, তারপর “AliExpress-এ কিনুন” চাপ দাও — AliExpress-এ ওই প্রোডাক্টটা খুলবে। আজকের দাম, বিক্রেতার রেটিং আর তোমার দেশে ডেলিভারি খরচ ও সময় দেখে AliExpress-এই অর্ডার ও পেমেন্ট করো।",
+      obDarazT:"৮১% পর্যন্ত ছাড়", obDarazP:"নির্বাচিত Daraz প্রোডাক্টে বড় ছাড় — ক্যাশ অন ডেলিভারি ও বিকাশ।", obTemuT:"QAR400 কুপন বান্ডল", obTemuP:"যোগ্য নতুনদের জন্য — ১ ঘণ্টার মধ্যে কোড rfa152515 বসাও।", obAmzT:"৮৪% পর্যন্ত ছাড়", obAmzP:"নির্বাচিত Amazon প্রোডাক্টে যাচাই করা ছাড় — সাইজ ও দাম দেখে নাও।", obAliT:"৮৮% পর্যন্ত ছাড়", obAliP:"নির্বাচিত প্রোডাক্টে নতুন ক্রেতাদের ছাড় — আজকের দাম সেখানে দেখে নাও।", obCta:"অফার দেখো",
       moreT:"আরো কিছু খুঁজছো?", moreP:"Temu কাতার, Daraz বাংলাদেশ, AliExpress আর Amazon-এ আরো লাখ লাখ প্রোডাক্ট আছে — লেডিস আইটেম, ইলেকট্রিক জিনিস, রান্নাঘর ও ঘরের জিনিসসহ সবকিছু। Shahin Shop থেকে সব দেখো।" }
   };
 
@@ -2653,6 +2713,36 @@
   document.getElementById("search-btn").addEventListener("click", function(){
     render(); q.blur(); scrollToResults();
   });
+
+  /* Offer banner carousel: light auto-rotate + swipe + dots */
+  (function(){
+    var track=document.getElementById("offer-track"), dots=document.getElementById("offer-dots");
+    if(!track||!dots) return;
+    var slides=Array.prototype.slice.call(track.children), idx=0, timer=null;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    slides.forEach(function(_,i){
+      var b=document.createElement("button"); b.type="button";
+      b.setAttribute("aria-label","Offer "+(i+1));
+      b.addEventListener("click",function(){ go(i); restart(); });
+      dots.appendChild(b);
+    });
+    function paint(){ Array.prototype.forEach.call(dots.children,function(d,i){ d.classList.toggle("on",i===idx); }); }
+    function go(i){ idx=(i+slides.length)%slides.length;
+      track.scrollTo({left:slides[idx].offsetLeft-track.offsetLeft-2,behavior:reduce?"auto":"smooth"}); paint(); }
+    function restart(){ if(reduce) return; clearInterval(timer);
+      timer=setInterval(function(){ if(!document.hidden) go(idx+1); },4500); }
+    var scrollT=null;
+    track.addEventListener("scroll",function(){ clearTimeout(scrollT);
+      scrollT=setTimeout(function(){
+        var best=0,bd=1e9;
+        slides.forEach(function(sl,i){ var d=Math.abs((sl.offsetLeft-track.offsetLeft-2)-track.scrollLeft); if(d<bd){bd=d;best=i;} });
+        idx=best; paint();
+      },120);
+    },{passive:true});
+    track.addEventListener("pointerdown",function(){ clearInterval(timer); },{passive:true});
+    track.addEventListener("pointerup",restart,{passive:true});
+    paint(); restart();
+  })();
   document.querySelectorAll("[data-filter-link]").forEach(function(a){
     a.addEventListener("click", function(e){
       e.preventDefault();
