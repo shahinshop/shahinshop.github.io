@@ -63,6 +63,7 @@
   .lang{display:flex;background:var(--chip);border-radius:999px;padding:3px}
   .lang button{border:0;background:transparent;color:#c2410c;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;min-height:38px}
   .lang button.on{background:var(--orange);color:#fff}
+  .cur-sel{border:2px solid var(--orange);background:#fff;color:#c2410c;border-radius:999px;padding:7px 10px;font-weight:700;font-size:14px;min-height:38px;font-family:inherit}
   @media(max-width:640px){
     .head{gap:10px}
     .brand{flex:1}
@@ -307,6 +308,17 @@
       <button id="lang-en" class="on" type="button">English</button>
       <button id="lang-bn" type="button">বাংলা</button>
     </div>
+    <select id="cur-sel" class="cur-sel" aria-label="Currency / মুদ্রা">
+      <option value="USD">$ USD</option>
+      <option value="BDT">৳ BDT</option>
+      <option value="QAR">ر.ق QAR</option>
+      <option value="AED">د.إ AED</option>
+      <option value="SAR">ر.س SAR</option>
+      <option value="GBP">£ GBP</option>
+      <option value="EUR">€ EUR</option>
+      <option value="INR">₹ INR</option>
+      <option value="PKR">Rs PKR</option>
+    </select>
   </div>
 </header>
 
@@ -2452,6 +2464,37 @@
   /* Cards are built once per language and cached; filtering and searching
      only show/hide the cached cards, so taps stay fast on phones and the
      product images are never rebuilt. */
+  /* Prices stored in USD; shown in visitor currency. Rates 2026-12-22. */
+  var CUR = {
+    USD:{rate:1, sym:"$", dec:2}, BDT:{rate:124.99, sym:"\u09F3", dec:0},
+    QAR:{rate:3.64, sym:"\u0631.\u0642 ", dec:2}, AED:{rate:3.6725, sym:"\u062F.\u0625 ", dec:2},
+    SAR:{rate:3.75, sym:"\u0631.\u0633 ", dec:2}, GBP:{rate:0.7821, sym:"\u00A3", dec:2},
+    EUR:{rate:0.9355, sym:"\u20AC", dec:2}, INR:{rate:92.79, sym:"\u20B9", dec:0},
+    PKR:{rate:276.55, sym:"Rs ", dec:0}
+  };
+  var REGION_CUR = {BD:"BDT",QA:"QAR",AE:"AED",SA:"SAR",GB:"GBP",IN:"INR",PK:"PKR",US:"USD",
+    DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR",BE:"EUR",AT:"EUR",IE:"EUR",PT:"EUR",FI:"EUR",GR:"EUR"};
+  var LANG_CUR = {bn:"BDT",hi:"INR",ur:"PKR",de:"EUR",fr:"EUR",es:"EUR",it:"EUR",nl:"EUR"};
+  function detectCur(){
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i=0;i<langs.length;i++){
+      var parts = String(langs[i]).split("-");
+      var region = (parts[1] || "").toUpperCase();
+      if (REGION_CUR[region]) return REGION_CUR[region];
+    }
+    for (var j=0;j<langs.length;j++){
+      var base = String(langs[j]).split("-")[0].toLowerCase();
+      if (LANG_CUR[base]) return LANG_CUR[base];
+    }
+    return "USD";
+  }
+  var cur = detectCur();
+  function fmtPrice(usdStr){
+    var n = parseFloat(String(usdStr).replace(/[^0-9.]/g,""));
+    if (isNaN(n)) return usdStr;
+    var c = CUR[cur] || CUR.USD, v = n * c.rate;
+    return c.sym + v.toLocaleString("en-US",{minimumFractionDigits:c.dec, maximumFractionDigits:c.dec});
+  }
   var cardCache = {}, mountedLang = null;
   function cardHtml(p, l){
     var t = p[l];
@@ -2465,26 +2508,27 @@
       + (p.disc ? '<span class="disc-badge">-'+p.disc+'%</span>' : '')
       + (p.new ? '<span class="new-badge">'+esc(STR[l].newBadge)+'</span>' : '') + '</span>'
       + '<span class="bd"><h3>'+esc(t.name)+'</h3><p class="alt-name">'+esc(p[l === "bn" ? "en" : "bn"].name)+'</p><p class="desc">'+esc(t.desc)+'</p>'
-      + (p.price ? '<span class="price-row"><span class="price-now">'+esc(p.price)+'</span>'+(p.was ? '<span class="price-was">'+esc(p.was)+'</span>' : '')+'</span>' : '')
+      + (p.price ? '<span class="price-row"><span class="price-now">'+esc(fmtPrice(p.price))+'</span>'+(p.was ? '<span class="price-was">'+esc(fmtPrice(p.was))+'</span>' : '')+'</span>' : '')
       + '<span class="price-note">'+esc(isTemu ? STR[l].priceNoteTemu : isDaraz ? STR[l].priceNoteDaraz : isAli ? STR[l].priceNoteAli : STR[l].priceNote)+'</span>'
       + '<span class="buy">'+cartSvg+esc(isTemu ? STR[l].buyTemu : isDaraz ? STR[l].buyDaraz : isAli ? STR[l].buyAli : STR[l].buy)+' →</span></span></a>';
   }
   function cardsFor(l){
-    if (!cardCache[l]){
+    var key = l + "-" + cur;
+    if (!cardCache[key]){
       var holder = document.createElement("div");
       holder.innerHTML = ORDERED.map(function(p){ return cardHtml(p, l); }).join("");
-      cardCache[l] = Array.prototype.slice.call(holder.children);
+      cardCache[key] = Array.prototype.slice.call(holder.children);
       if (window.museShopping){
         ORDERED.forEach(function(p, i){
           if (p.shop === "temu" || p.shop === "daraz" || p.shop === "aliexpress") return;
-          window.museShopping.bindProduct(cardCache[l][i], {
+          window.museShopping.bindProduct(cardCache[key][i], {
             type:"browser", citation_id:p.id, url:p.url, name:p.en.name,
             image_url:p.remote, retailer_name:"Amazon", brand:p.brand
           });
         });
       }
     }
-    return cardCache[l];
+    return cardCache[key];
   }
   function matchesCat(p){
     if (cat === "all") return true;
@@ -2497,12 +2541,12 @@
   function render(){
     var raw = q.value.trim(), tokens = tokensOf(raw), shown = 0;
     var cards = cardsFor(lang);
-    if (mountedLang !== lang){
+    if (mountedLang !== lang + "-" + cur){
       var frag = document.createDocumentFragment();
       cards.forEach(function(el){ frag.appendChild(el); });
       grid.innerHTML = "";
       grid.appendChild(frag);
-      mountedLang = lang;
+      mountedLang = lang + "-" + cur;
     }
     ORDERED.forEach(function(p, i){
       var show = matchesCat(p) &&
@@ -2565,6 +2609,9 @@
   decorateFilterCounts();
   document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
   document.getElementById("lang-bn").addEventListener("click", function(){ setLang("bn"); });
+  var curSel = document.getElementById("cur-sel");
+  curSel.value = cur;
+  curSel.addEventListener("change", function(){ cur = curSel.value; render(); });
   function setActiveFilter(value){
     cat = value;
     document.querySelectorAll("#filters button").forEach(function(x){
