@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>শাহিন ভিডিও কল</title>
+<meta name="description" content="কোড সেভ করে সহজে ভিডিও কল করুন।">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1220;color:#fff}
+.wrap{max-width:520px;margin:auto;padding:18px 16px 40px}h1{font-size:28px;margin:8px 0 4px}.sub{color:#b9c6dd;line-height:1.5}
+.card{background:#16223a;border:1px solid #26395e;border-radius:18px;padding:16px;margin:14px 0}
+label{display:block;margin:12px 0 6px;color:#cfe0ff}input{width:100%;padding:14px;border-radius:12px;border:1px solid #39507c;background:#0e1830;color:#fff;font-size:18px}
+button{border:0;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:700;cursor:pointer}
+.primary{background:#22c55e;color:#04140a;width:100%;margin-top:12px}.orange{background:#f97316;color:#fff;width:100%;margin-top:10px}
+.ghost{background:#24365a;color:#fff}.danger{background:#ef4444;color:#fff}.code{font-size:38px;letter-spacing:4px;font-weight:800;text-align:center;background:#0e1830;padding:14px;border-radius:14px}
+.row{display:flex;gap:10px}.row button{flex:1}.contact{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #26395e}
+.contact b{flex:1;font-size:18px}.contact small{display:block;color:#9fb2d0;font-weight:400}
+#status{color:#fde68a;line-height:1.5;min-height:24px}.note{color:#9fb2d0;line-height:1.6;font-size:15px}
+#callBox{display:none;position:fixed;inset:0;background:#000;z-index:9}#remote{width:100%;height:100%;object-fit:cover}
+#local{position:absolute;right:14px;top:14px;width:28%;max-width:150px;border-radius:14px;border:2px solid #fff}
+.controls{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:10px;padding:0 12px;flex-wrap:wrap}
+#incoming{display:none;position:fixed;inset:0;background:rgba(3,7,18,.94);z-index:10;padding:80px 20px;text-align:center}
+#incoming h2{font-size:30px}
+</style></head><body>
+<div class="wrap">
+<h1>📹 শাহিন ভিডিও কল</h1>
+<p class="sub">নিজের কোডটা একবার অন্য জনকে পাঠাও। তার কোড নাম দিয়ে সেভ করে রাখলে পরে শুধু নামে চাপ দিলেই কল যাবে।</p>
+
+<div class="card">
+<div>তোমার নিজের কোড</div>
+<div class="code" id="myCode">তৈরি হচ্ছে…</div>
+<p id="status">সংযোগ হচ্ছে…</p>
+<div class="row"><button class="ghost" id="copyCode">কোড কপি করো</button><button class="ghost" id="copyLink">লিংক কপি করো</button></div>
+<label>নিজের পছন্দের কোড বসাতে চাইলে (৬–১২টা সংখ্যা/অক্ষর)</label>
+<input id="ownCode" inputmode="text" autocomplete="off" placeholder="যেমন: shahin123">
+<button class="orange" id="setCode">এই কোডটা আমার করে দাও</button>
+<p class="note">কোডটা এই ফোনের Chrome-এ সেভ থাকে। তাই একই ফোনে আবার ঢুকলে একই কোড দেখাবে। অন্য ফোনে ঢুকলে আলাদা কোড হবে, যদি না তুমি নিজের পছন্দের কোডটা সেখানে বসাও। কোড জানলে যে কেউ কল দিতে পারবে, তাই অচেনা কাউকে দিও না।</p>
+</div>
+
+<div class="card">
+<h2>নাম সেভ করে কল</h2>
+<label>নাম</label><input id="cName" placeholder="যেমন: রিয়া">
+<label>তার কোড</label><input id="cCode" placeholder="তার কোডটা বসাও">
+<button class="primary" id="saveContact">নাম আর কোড সেভ করো</button>
+<div id="contacts"></div>
+</div>
+
+<div class="card note">
+<b style="color:#fff">কীভাবে কাজ করবে</b><br>
+১. দুজনেই এই পেজটা Chrome-এ খোলা রাখবে।<br>
+২. একবার নিজের কোড WhatsApp/imo-তে পাঠিয়ে দাও।<br>
+৩. তার কোড নাম দিয়ে সেভ করো, তারপর নামের পাশের “কল” বাটনে চাপ দাও।<br><br>
+পেজ বন্ধ থাকলে ফোন নাম্বারের মতো কল বাজবে না। কল পেতে পেজটা খোলা রাখতেই হবে।
+</div>
+</div>
+
+<div id="incoming"><h2>📞 কল আসছে</h2><p id="caller"></p>
+<div class="row" style="max-width:420px;margin:auto"><button class="primary" id="accept" style="margin:0">ধরো</button><button class="danger" id="reject">কেটে দাও</button></div></div>
+
+<div id="callBox"><video id="remote" autoplay playsinline></video><video id="local" autoplay muted playsinline></video>
+<div class="controls">
+<button class="ghost" id="mute">শব্দ বন্ধ</button>
+<button class="ghost" id="flip">ক্যামেরা ঘোরাও</button>
+<button class="ghost" id="bright">আলো বাড়াও</button>
+<button class="danger" id="hang">কল কাটো</button>
+</div></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PREFIX='shahincall-';
+let myCode=localStorage.getItem('sc_my_code');
+if(!myCode){myCode=String(Math.floor(100000+Math.random()*900000));localStorage.setItem('sc_my_code',myCode);}
+let peer=null,currentCall=null,localStream=null,facing='user',brightOn=false,pendingCall=null;
+$('myCode').textContent=myCode;
+
+function setStatus(t){$('status').textContent=t;}
+function cleanCode(v){return (v||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');}
+
+function connect(){
+  if(peer) peer.destroy();
+  setStatus('সংযোগ হচ্ছে…');
+  peer=new Peer(PREFIX+myCode,{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]}});
+  peer.on('open',()=>setStatus('✅ তৈরি। এখন কল দেওয়া আর কল ধরা যাবে। পেজটা খোলা রাখো।'));
+  peer.on('call',call=>{
+    pendingCall=call;
+    $('caller').textContent='কোড: '+call.peer.replace(PREFIX,'');
+    $('incoming').style.display='block';
+    try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400]);}catch(e){}
+  });
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id') setStatus('⚠️ এই কোডটা অন্য কেউ ব্যবহার করছে। নিচে অন্য একটা পছন্দের কোড বসাও।');
+    else if(e.type==='peer-unavailable') setStatus('⚠️ ওই কোডের পেজটা এখন খোলা নেই, তাই কল যাচ্ছে না। তাকে পেজটা খুলতে বলো।');
+    else setStatus('⚠️ সংযোগে সমস্যা হয়েছে। ইন্টারনেট দেখে পেজটা আবার খোলো।');
+  });
+  peer.on('disconnected',()=>{setStatus('সংযোগ ছিন্ন হয়েছে, আবার চেষ্টা হচ্ছে…');try{peer.reconnect();}catch(e){}});
+}
+connect();
+
+async function getStream(){
+  if(localStream) return localStream;
+  localStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});
+  $('local').srcObject=localStream;
+  return localStream;
+}
+function showCall(call){
+  currentCall=call;$('callBox').style.display='block';$('incoming').style.display='none';
+  call.on('stream',s=>{$('remote').srcObject=s;});
+  call.on('close',endCall);call.on('error',endCall);
+}
+function endCall(){
+  if(currentCall){try{currentCall.close();}catch(e){}currentCall=null;}
+  $('callBox').style.display='none';$('incoming').style.display='none';$('remote').srcObject=null;
+}
+async function callCode(code){
+  code=cleanCode(code);
+  if(!code){alert('আগে কোড বসাও।');return;}
+  if(code===myCode){alert('এটা তোমার নিজের কোড। অন্য জনের কোড বসাও।');return;}
+  try{const s=await getStream();setStatus('কল যাচ্ছে…');showCall(peer.call(PREFIX+code,s));}
+  catch(e){alert('ক্যামেরা/মাইকের অনুমতি দিতে হবে। Chrome-এ Allow চাপ দাও।');}
+}
+$('accept').onclick=async()=>{
+  try{const s=await getStream();pendingCall.answer(s);showCall(pendingCall);pendingCall=null;}
+  catch(e){alert('ক্যামেরা/মাইকের অনুমতি দিতে হবে।');}
+};
+$('reject').onclick=()=>{if(pendingCall)pendingCall.close();pendingCall=null;$('incoming').style.display='none';};
+$('hang').onclick=endCall;
+$('mute').onclick=e=>{
+  if(!localStream)return;const t=localStream.getAudioTracks()[0];t.enabled=!t.enabled;
+  e.target.textContent=t.enabled?'শব্দ বন্ধ':'শব্দ চালু';
+};
+$('flip').onclick=async()=>{
+  facing=facing==='user'?'environment':'user';
+  const old=localStream;
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});
+    $('local').srcObject=localStream;
+    if(currentCall&&currentCall.peerConnection){
+      const sender=currentCall.peerConnection.getSenders().find(s=>s.track&&s.track.kind==='video');
+      if(sender)await sender.replaceTrack(localStream.getVideoTracks()[0]);
+    }
+    if(old)old.getTracks().forEach(t=>t.stop());
+  }catch(e){localStream=old;alert('ক্যামেরা ঘোরানো গেল না।');}
+};
+$('bright').onclick=e=>{
+  brightOn=!brightOn;
+  $('remote').style.filter=brightOn?'brightness(1.45) contrast(1.05)':'';
+  $('local').style.filter=brightOn?'brightness(1.45) contrast(1.05)':'';
+  e.target.textContent=brightOn?'আলো স্বাভাবিক':'আলো বাড়াও';
+};
+async function copyText(t,msg){
+  try{await navigator.clipboard.writeText(t);alert(msg);}
+  catch(e){prompt('নিচের লেখাটা কপি করো:',t);}
+}
+$('copyCode').onclick=()=>copyText(myCode,'তোমার কোড কপি হয়েছে: '+myCode);
+$('copyLink').onclick=()=>copyText(location.href,'লিংক কপি হয়েছে। WhatsApp/imo-তে পাঠিয়ে দাও।');
+$('setCode').onclick=()=>{
+  const c=cleanCode($('ownCode').value);
+  if(c.length<6||c.length>12){alert('কোড ৬ থেকে ১২টা সংখ্যা/অক্ষরের হতে হবে।');return;}
+  myCode=c;localStorage.setItem('sc_my_code',c);$('myCode').textContent=c;connect();
+  alert('তোমার কোড এখন: '+c);
+};
+function loadContacts(){try{return JSON.parse(localStorage.getItem('sc_contacts')||'[]');}catch(e){return[];}}
+function renderContacts(){
+  const list=loadContacts(),box=$('contacts');box.innerHTML='';
+  if(!list.length){box.innerHTML='<p class="note">এখনো কোনো নাম সেভ করা নেই।</p>';return;}
+  list.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='contact';
+    const b=document.createElement('b');b.textContent=c.name;
+    const sm=document.createElement('small');sm.textContent='কোড: '+c.code;b.appendChild(sm);
+    const call=document.createElement('button');call.className='primary';call.style.cssText='width:auto;margin:0';call.textContent='📹 কল';
+    call.onclick=()=>callCode(c.code);
+    const del=document.createElement('button');del.className='ghost';del.textContent='মুছো';
+    del.onclick=()=>{const l=loadContacts();l.splice(i,1);localStorage.setItem('sc_contacts',JSON.stringify(l));renderContacts();};
+    d.append(b,call,del);box.appendChild(d);
+  });
+}
+$('saveContact').onclick=()=>{
+  const name=$('cName').value.trim(),code=cleanCode($('cCode').value);
+  if(!name||!code){alert('নাম আর তার কোড দুটোই বসাও।');return;}
+  const list=loadContacts().filter(c=>c.code!==code);list.push({name,code});
+  localStorage.setItem('sc_contacts',JSON.stringify(list));
+  $('cName').value='';$('cCode').value='';renderContacts();
+  alert(name+' সেভ হয়েছে। এখন নামের পাশের কল বাটনে চাপ দিলেই কল যাবে।');
+};
+renderContacts();
+</script></body></html>
